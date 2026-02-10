@@ -1,0 +1,38 @@
+---
+- name: Установка пакета nginx
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Установка nginx
+      package:
+        name: nginx
+        state: present
+      register: nginx_install_result
+      notify:
+        - reload systemd daemon
+
+    - name: Проверка установки nginx
+      debug:
+        msg: "Nginx успешно установлен"
+      when: nginx_install_result is changed
+
+    - name: Запуск службы nginx
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+      notify:
+        - reload nginx
+
+
+  handlers:
+    - name: reload systemd daemon
+      systemd:
+        daemon_reload: yes
+
+    - name: reload nginx
+      systemd:
+        name: nginx
+        state: reloaded
+
