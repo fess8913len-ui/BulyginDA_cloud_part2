@@ -23,7 +23,8 @@
 host_key_checking = False
 private_key_file = ~/.ssh/foryandex
 remote_user = user
-inventory = ./hosts.ini```
+inventory = ./hosts.ini
+```
 
 ## скриншот веб страницы с созданными машинами
 ![скриншот веб-страницы](image/WEB.JPG)
